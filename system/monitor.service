@@ -1,0 +1,15 @@
+[Unit]
+Description=Monitor Receiver API
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/monitor
+EnvironmentFile=/opt/monitor/.env
+
+ExecStart=/opt/monitor/venv/bin/uvicorn local_server:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

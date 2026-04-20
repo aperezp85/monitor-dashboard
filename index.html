@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monitor TECK_QB</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <div id="loginModal" class="loginScreen hidden" aria-hidden="true">
+    <div class="loginCard">
+      <div class="brandLogin">
+        <img src="/assets/Logo1.png" alt="Monitor" />
+        <div>
+          <div class="loginTitle">Monitor Sistema</div>
+          <div class="loginSub">Panel de disponibilidad</div>
+        </div>
+      </div>
+
+      <label class="loginLabel">
+        Usuario
+        <input id="loginUser" type="text" autocomplete="username" placeholder="admin" />
+      </label>
+
+      <label class="loginLabel">
+        Password
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="******" />
+      </label>
+
+      <div class="loginRow">
+        <button id="btnLogin" class="loginBtn">Ingresar</button>
+        <button id="btnLogout" class="loginBtn ghost" type="button" title="Cerrar sesion">Cerrar sesion</button>
+      </div>
+
+      <div id="loginErr" class="loginErr"></div>
+    </div>
+  </div>
+
+  <div id="appRoot" class="appRoot hidden">
+    <div class="container">
+
+      <header class="header">
+        <div class="brand">
+          <img src="/assets/Logo1.png" alt="Monitor">
+          <div class="title">
+            <h1>Centro de Monitoreo</h1>
+          </div>
+        </div>
+
+        <div class="pills">
+          <div id="pillStatus" class="pill ok">OK</div>
+          <div class="pill" id="pillUpdated">Actualizado hace: -</div>
+          <div class="pill" id="clockLocal">Hora local: -</div>
+          <button id="btnThemeToggle" class="pillBtn" type="button" title="Cambiar tema">Modo: Claro</button>
+          <button id="btnUsersPopup" class="pillBtn hidden" type="button">Usuarios</button>
+          <button id="btnManualN8n" class="pillBtn hidden" type="button">Enviar n8n</button>
+          <button id="btnLogoutTop" class="pillBtn" type="button">Cerrar sesion</button>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <label>Vista:
+          <select id="siteFilter"></select>
+        </label>
+
+        <label>Umbral Temp (C):
+          <input id="tempTh" type="number" value="30" min="0" step="0.1">
+        </label>
+
+        <label>Umbral DD (dias):
+          <input id="ddTh" type="number" value="7" min="0" step="1">
+        </label>
+
+        <label>Rango temp:
+          <select id="rangeTemp">
+            <option value="6">6h</option>
+            <option value="12">12h</option>
+            <option value="24" selected>24h</option>
+            <option value="48">48h</option>
+            <option value="72">72h</option>
+          </select>
+        </label>
+
+        <button id="btnRefresh" class="btnPrimary">Actualizar</button>
+        <div class="sub rightSub" id="clockLocalToolbar"></div>
+      </section>
+
+      <section class="grid">
+        <article class="card kpiCard kpiA">
+          <h3>Sitios online</h3>
+          <div class="metric" id="kpiSites">-</div>
+          <div class="note" id="kpiSitesNote"></div>
+        </article>
+
+        <article class="card kpiCard kpiB">
+          <h3>Repetidores online</h3>
+          <div class="metric" id="kpiRpts">-</div>
+          <div class="note" id="kpiRptsNote"></div>
+        </article>
+
+        <article class="card kpiCard kpiC">
+          <h3>Temperatura TMF</h3>
+          <div class="metric" id="kpiTemp">-</div>
+          <div class="note" id="kpiTempNote"></div>
+        </article>
+
+        <article class="card kpiCard kpiD">
+          <h3>Dias restantes de disco (min)</h3>
+          <div class="metric" id="kpiDD">-</div>
+          <div class="note" id="kpiDDNote"></div>
+          <div class="ddDonutWrap"><canvas id="chartDiskDD"></canvas></div>
+        </article>
+
+        <article class="card kpiCard kpiE">
+          <h3>Busys día anterior</h3>
+          <div class="metric" id="kpiBusyDaily">-</div>
+          <div class="note" id="kpiBusyDailyNote">Sin KPI diario</div>
+          <div class="busyMiniWrap"><canvas id="chartBusyMini"></canvas></div>
+        </article>
+
+        <article class="card kpiCard kpiF">
+          <h3>Energía TMF</h3>
+          <div class="tmfEnergyGrid">
+            <div class="tmfEnergyBox">
+              <div class="tmfLbl">VAC</div>
+              <div class="tmfVal" id="kpiVacTmf">-</div>
+              <div class="tmfState" id="kpiVacState">-</div>
+            </div>
+            <div class="tmfEnergyBox">
+              <div class="tmfLbl">VDC</div>
+              <div class="tmfVal" id="kpiVdcTmf">-</div>
+              <div class="tmfState" id="kpiVdcState">-</div>
+            </div>
+          </div>
+          <div class="note" id="kpiEnergyNote">Sitio TMF</div>
+        </article>
+      </section>
+
+      <section class="main">
+        <article class="card tableCard">
+          <div class="cardHead">
+            <h3>Estado por sitio</h3>
+            <span class="miniTag">Online / Offline en tiempo real</span>
+          </div>
+          <table class="table" id="tblStatus"></table>
+        </article>
+
+        <article class="card chartCard">
+          <div class="cardHead">
+            <h3>NTI TMF</h3>
+            <span class="miniTag">Temperatura y energía</span>
+          </div>
+          <div class="canvasWrap"><canvas id="chartTemp"></canvas></div>
+          <div class="canvasWrap"><canvas id="chartHistory"></canvas></div>
+        </article>
+      </section>
+
+      <div id="toastHost" class="toastHost"></div>
+
+      <section class="card alertsCard">
+        <div class="alertsHeader">
+          <h3>Ultimas alertas</h3>
+
+          <div class="alertsControls">
+            <label>Alertas:
+              <select id="alertsQuick">
+                <option value="all" selected>Todo</option>
+                <option value="down">Solo DOWN</option>
+                <option value="24h">Ultimas 24h</option>
+                <option value="down24">DOWN ultimas 24h</option>
+              </select>
+            </label>
+
+            <label>Mostrar:
+              <select id="alertsLimit">
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </label>
+
+            <label>Notas:
+              <select id="alertsNoteFilter">
+                <option value="all" selected>Todas</option>
+                <option value="with_note">Con nota</option>
+                <option value="without_note">Sin nota</option>
+              </select>
+            </label>
+
+            <label>Consolidar:
+              <select id="alertsConsolidate">
+                <option value="yes" selected>Si</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+
+            <button id="btnAlertsCsv" class="btnLink" type="button">Exportar CSV</button>
+            <button id="btnAlertsCopy" class="btnLink" type="button">Copiar resumen</button>
+          </div>
+
+          <div class="pill" id="pillAlerts">Alertas: 0</div>
+        </div>
+
+        <div class="alertsTableWrap">
+          <table class="table" id="tblAlerts"></table>
+        </div>
+
+        <div id="alertsCards" class="alertCards"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

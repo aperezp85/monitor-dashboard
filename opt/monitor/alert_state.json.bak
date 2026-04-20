@@ -1,0 +1,227 @@
+{
+  "seen": {
+    "SITE:Carro_03": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Carro_04": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Carro_06": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Coposa": {
+      "ok": false,
+      "fail_count": 1051
+    },
+    "SITE:Lagunillas": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Mani": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Patache": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:QB": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Quitala": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:Seepage_TMF": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "SITE:TMF": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:TMF:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:TMF:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:TMF:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:TMF:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_03:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_03:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_04:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_04:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_06:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Carro_06:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Seepage_TMF:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Seepage_TMF:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Coposa:RPT1": {
+      "ok": false,
+      "fail_count": 1051
+    },
+    "RPT:Coposa:RPT2": {
+      "ok": false,
+      "fail_count": 1051
+    },
+    "RPT:Coposa:RPT3": {
+      "ok": false,
+      "fail_count": 1051
+    },
+    "RPT:Coposa:RPT4": {
+      "ok": false,
+      "fail_count": 1051
+    },
+    "RPT:Lagunillas:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Lagunillas:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Lagunillas:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Lagunillas:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Mani:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Mani:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Mani:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Mani:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Patache:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Patache:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Patache:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT5": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT6": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT7": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT8": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT9": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT10": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT11": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:QB:RPT12": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Quitala:RPT1": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Quitala:RPT2": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Quitala:RPT3": {
+      "ok": true,
+      "fail_count": 0
+    },
+    "RPT:Quitala:RPT4": {
+      "ok": true,
+      "fail_count": 0
+    }
+  },
+  "last_alert": {
+    "SITE:Coposa": 1770372887,
+    "RPT:Coposa:RPT1": 1770372887,
+    "RPT:Coposa:RPT2": 1770372887,
+    "RPT:Coposa:RPT3": 1770372887,
+    "RPT:Coposa:RPT4": 1770372887
+  }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Monitor Alerter (Telegram)
+After=network.target monitor.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/monitor
+EnvironmentFile=/etc/monitor/monitor.env
+ExecStart=/opt/monitor/venv/bin/python /opt/monitor/alerter.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
